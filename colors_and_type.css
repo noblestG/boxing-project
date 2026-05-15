@@ -1,0 +1,221 @@
+/* ============================================================
+   JAB DESIGN SYSTEM — colors_and_type.css
+   Boxing training mobile app. White surface, red accent,
+   radial "impact" gradients, Bebas Neue display.
+   ============================================================ */
+
+/* Bebas Neue Pro is a commercial Adobe font.
+   We substitute Bebas Neue (Google Fonts) — visually near-identical
+   for Regular/Bold weights, missing the wider weight range.
+   REPLACE this @import with self-hosted Bebas Neue Pro for production. */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  /* ---------- BRAND COLORS ---------- */
+  --jab-red:        #EE0018;   /* primary accent — "the punch" */
+  --jab-red-deep:   #A8000F;   /* pressed / shadowed red */
+  --jab-red-glow:   #FF3344;   /* highlight / impact bloom */
+  --jab-red-wash:   #FFE5E8;   /* tinted fill */
+
+  /* ---------- NEUTRALS ---------- */
+  --white:          #FFFFFF;
+  --bg:             #FFFFFF;   /* page background */
+  --surface:        #FFFFFF;   /* card body */
+  --surface-2:      #F7F7F8;   /* subtle inset / track */
+  --surface-3:      #EFEFF1;   /* divider tone / chip */
+
+  --ink:            #0A0A0B;   /* primary text */
+  --ink-2:          #2A2A2E;   /* secondary text */
+  --ink-3:          #6B6B72;   /* tertiary / meta */
+  --ink-4:          #A8A8AE;   /* placeholder / disabled */
+  --hairline:       #ECECEE;   /* 1px dividers */
+
+  /* ---------- SEMANTIC ---------- */
+  --fg-1: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --fg-4: var(--ink-4);
+
+  --accent:         var(--jab-red);
+  --accent-pressed: var(--jab-red-deep);
+  --accent-glow:    var(--jab-red-glow);
+
+  --success:        #1F9D55;
+  --warning:        #F5A524;
+  --danger:         var(--jab-red);
+
+  /* ---------- THE SIGNATURE GRADIENTS ---------- */
+  /* "outer→inner" — saturated color sits at the box RIM and fades
+     toward a near-black core. Each card also emits a soft outer
+     glow (box-shadow) that bleeds the rim color into the page.
+     This is the brand's load-bearing visual motif. */
+
+  /* ---------- THE SIGNATURE GRADIENTS ---------- */
+  /* "outer→inner" — the OUTER RIM is the brand main color; moving
+     INWARD the gradient brightens toward a lighter tint of that
+     same color. The gradient FOLLOWS THE BOX SHAPE (not a circle).
+     Implemented as a flat fill + inset box-shadow so the bright
+     center is shaped by the box's own outline. No outer halo bleed
+     — gradient lives entirely INSIDE the card. */
+
+  /* Implemented as TWO perpendicular linear-gradients (each fading
+     the lighter tint in from the box's perpendicular edges to a
+     bright midline) layered over a flat fill of the BRAND/MAIN
+     color, then composited with `background-blend-mode: darken`.
+     The min-of-two-triangular-falloffs makes the level sets SQUARE,
+     so the bright zone follows the box's rectangle, not a circle.
+     IMPORTANT: tiles that use these tokens must also set
+     `background-blend-mode: darken;`. */
+
+  /* Default neutral "night" card — INK rim brightening to lifted dark-gray core */
+  --bg-night:
+    radial-gradient(ellipse 95% 85% at 50% 55%,
+      #4A4A55 0%, #2A2A32 35%, #16161C 65%, #0A0A0B 92%);
+  --rim-night: none;
+
+  /* "Impact" — BRAND RED rim brightening softly to a pale pink core */
+  --bg-impact:
+    radial-gradient(ellipse 95% 85% at 50% 55%,
+      #FFE0E5 0%, #FF8896 32%, #FF2D44 65%, #EE0018 92%);
+  --rim-impact: none;
+
+  /* "Wash" — soft pink rim brightening to white core */
+  --bg-wash:
+    radial-gradient(ellipse 95% 85% at 50% 55%,
+      #FFFFFF 0%, #FFEFF2 35%, #FFD0D6 70%, #FFB3BC 96%);
+  --rim-wash: none;
+
+  /* Light card — visible center lift, brand's signature box gradient */
+  --bg-card-soft:
+    radial-gradient(ellipse 95% 85% at 50% 55%,
+      #FFFFFF 0%, #F5F5F7 50%, #E5E5E8 92%);
+  --rim-card-soft: inset 0 0 0 1px rgba(15,15,20,0.04);
+
+  /* ---- Composite tokens for convenience (background only) ---- */
+  --grad-impact:     var(--bg-impact);
+  --grad-card-night: var(--bg-night);
+  --grad-wash:       var(--bg-wash);
+  --grad-card-soft:  var(--bg-card-soft);
+
+  /* Pure dark (rarely used; modal overlays etc.) */
+  --grad-night:
+    radial-gradient(circle at center,
+      #1B1B1F 0%,
+      #0F0F12 60%,
+      #050507 100%);
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display:   "Bebas Neue", "Bebas Neue Pro", "Oswald", "Impact", sans-serif;
+  --font-ui:        "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ---------- TYPE SCALE (display-led, all-caps friendly) ---------- */
+  --t-hero:    96px;   /* huge stat numerals */
+  --t-d1:      72px;
+  --t-d2:      56px;
+  --t-d3:      40px;
+  --t-h1:      28px;
+  --t-h2:      22px;
+  --t-h3:      18px;
+  --t-body:    15px;
+  --t-meta:    13px;
+  --t-micro:   11px;
+
+  --tracking-tight:  -0.01em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.04em;
+  --tracking-xwide:   0.12em;   /* labels / overlines in Bebas */
+
+  --leading-tight:  1.02;
+  --leading-snug:   1.15;
+  --leading-normal: 1.4;
+
+  /* ---------- RADIUS ---------- */
+  --r-xs:   8px;
+  --r-sm:  12px;
+  --r-md:  18px;
+  --r-lg:  24px;
+  --r-xl:  32px;
+  --r-2xl: 40px;
+  --r-pill: 999px;
+
+  /* ---------- SPACING ---------- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+
+  /* ---------- SHADOWS (kept soft; gradient does most lifting) ---------- */
+  --shadow-card: 0 1px 2px rgba(15, 15, 20, 0.04),
+                 0 8px 24px rgba(15, 15, 20, 0.05);
+  --shadow-card-lg: 0 2px 4px rgba(15, 15, 20, 0.05),
+                    0 18px 48px rgba(15, 15, 20, 0.08);
+  --shadow-night: 0 12px 36px rgba(10, 10, 11, 0.22),
+                  0 2px 6px rgba(10, 10, 11, 0.12);
+  /* No colored halo — gradient stays INSIDE the card. */
+  --shadow-impact: 0 2px 6px rgba(15, 15, 20, 0.10),
+                   0 14px 36px rgba(15, 15, 20, 0.10);
+  --shadow-wash: 0 2px 6px rgba(15, 15, 20, 0.08),
+                 0 10px 28px rgba(15, 15, 20, 0.08);
+  --inset-rim: inset 0 0 0 1px rgba(15, 15, 20, 0.04);
+  --inset-rim-dark: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  /* ---------- MOTION ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.5, 1.6, 0.4, 1);
+  --dur-fast: 140ms;
+  --dur-med:  240ms;
+  --dur-slow: 420ms;
+}
+
+/* ============================================================
+   SEMANTIC TYPE CLASSES
+   ============================================================ */
+
+.t-hero,
+.t-d1, .t-d2, .t-d3,
+.t-h1, .t-h2, .t-h3,
+.t-stat, .t-label, .t-overline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
+  color: var(--fg-1);
+}
+
+.t-hero   { font-size: var(--t-hero); letter-spacing: var(--tracking-tight); }
+.t-d1     { font-size: var(--t-d1);   letter-spacing: var(--tracking-tight); }
+.t-d2     { font-size: var(--t-d2);   letter-spacing: var(--tracking-normal); }
+.t-d3     { font-size: var(--t-d3);   letter-spacing: var(--tracking-normal); }
+.t-h1     { font-size: var(--t-h1);   letter-spacing: var(--tracking-wide); }
+.t-h2     { font-size: var(--t-h2);   letter-spacing: var(--tracking-wide); }
+.t-h3     { font-size: var(--t-h3);   letter-spacing: var(--tracking-wide); }
+.t-stat   { font-size: var(--t-d1);   letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
+
+.t-label    { font-size: var(--t-meta);  letter-spacing: var(--tracking-xwide); color: var(--fg-3); }
+.t-overline { font-size: var(--t-micro); letter-spacing: var(--tracking-xwide); color: var(--fg-3); }
+
+.t-body, .t-meta, .t-micro {
+  font-family: var(--font-ui);
+  line-height: var(--leading-normal);
+  color: var(--fg-2);
+}
+.t-body  { font-size: var(--t-body); }
+.t-meta  { font-size: var(--t-meta); color: var(--fg-3); }
+.t-micro { font-size: var(--t-micro); color: var(--fg-3); letter-spacing: 0.02em; }
+
+.t-mono  { font-family: var(--font-mono); font-size: var(--t-meta); }
+
+/* Base reset for any embed */
+.jab-root {
+  font-family: var(--font-ui);
+  color: var(--fg-1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
