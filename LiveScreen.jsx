@@ -14,13 +14,13 @@ function LiveScreen({ live = true }) {
   useEffect(() => {
     if (!live) return;
     const id = setInterval(() => {
-      setT((v) => v + 1);
+      setT(v => v + 1);
       if (Math.random() < 0.55) {
-        setPunches((v) => v + 1);
-        if (Math.random() < 0.5) setLeftPow((v) => Math.max(320, Math.min(460, v + Math.round((Math.random() - 0.45) * 18))));else
-        setRightPow((v) => Math.max(360, Math.min(498, v + Math.round((Math.random() - 0.45) * 22))));
-        setSpeed((v) => Math.max(2.4, Math.min(4.2, +(v + (Math.random() - 0.5) * 0.3).toFixed(1))));
-        setIntensity((v) => Math.max(40, Math.min(99, v + Math.round((Math.random() - 0.45) * 6))));
+        setPunches(v => v + 1);
+        if (Math.random() < 0.5) setLeftPow(v => Math.max(320, Math.min(460, v + Math.round((Math.random() - 0.45) * 18))));
+        else                     setRightPow(v => Math.max(360, Math.min(498, v + Math.round((Math.random() - 0.45) * 22))));
+        setSpeed(v => Math.max(2.4, Math.min(4.2, +(v + (Math.random() - 0.5) * 0.3).toFixed(1))));
+        setIntensity(v => Math.max(40, Math.min(99, v + Math.round((Math.random() - 0.45) * 6))));
       }
     }, 900);
     return () => clearInterval(id);
@@ -37,28 +37,28 @@ function LiveScreen({ live = true }) {
   function StatTile({ label, value, unit, sub, accent = false, variant = 'soft' }) {
     const labelColor = variant === 'impact' ? onImpactMuted : JAB.ink3;
     const valueColor = variant === 'impact' ? onImpactText : JAB.ink;
-    const unitColor = variant === 'impact' ? onImpactMuted : JAB.ink3;
+    const unitColor  = variant === 'impact' ? onImpactMuted : JAB.ink3;
     return (
       <Card variant={variant} padding={16} radius={22}>
         <Label color={labelColor} style={{ lineHeight: 1.3 }}>{label}</Label>
         <div style={{ display: 'flex', alignItems: 'baseline', marginTop: 12 }}>
           <Ticker value={value} size={42} color={valueColor} />
-          {unit &&
-          <div style={{
-            fontFamily: JAB.fontDisplay, fontSize: 12, color: unitColor,
-            letterSpacing: '0.06em', marginLeft: 8, lineHeight: 1
-          }}>{unit}</div>
-          }
+          {unit && (
+            <div style={{
+              fontFamily: JAB.fontDisplay, fontSize: 12, color: unitColor,
+              letterSpacing: '0.06em', marginLeft: 8, lineHeight: 1,
+            }}>{unit}</div>
+          )}
         </div>
-        {sub &&
-        <div style={{
-          fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.08em',
-          color: accent ? JAB.red : variant === 'impact' ? onImpactMuted : JAB.ink3,
-          marginTop: 6
-        }}>{sub}</div>
-        }
-      </Card>);
-
+        {sub && (
+          <div style={{
+            fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.08em',
+            color: accent ? JAB.red : (variant === 'impact' ? onImpactMuted : JAB.ink3),
+            marginTop: 6,
+          }}>{sub}</div>
+        )}
+      </Card>
+    );
   }
 
   return (
@@ -77,8 +77,8 @@ function LiveScreen({ live = true }) {
           <Label color={onImpactMuted}>Punch Count</Label>
           <div style={{
             fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.14em',
-            color: onImpactMuted
-          }}></div>
+            color: onImpactMuted,
+          }}>THIS ROUND</div>
         </div>
         <div style={{ marginTop: 10, textAlign: 'center' }}>
           <Ticker value={punches} size={120} color={onImpactText} />
@@ -88,13 +88,13 @@ function LiveScreen({ live = true }) {
             padding: '5px 10px', borderRadius: 999,
             background: 'rgba(255,255,255,0.55)',
             boxShadow: 'inset 0 0 0 1px rgba(168,0,15,0.18)',
-            fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.1em', color: JAB.redDeep
+            fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.1em', color: JAB.redDeep,
           }}>NEW PB · +12</div>
           <div style={{
             padding: '5px 10px', borderRadius: 999,
             background: 'rgba(255,255,255,0.55)',
             boxShadow: 'inset 0 0 0 1px rgba(168,0,15,0.18)',
-            fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.1em', color: JAB.redDeep
+            fontFamily: JAB.fontDisplay, fontSize: 12, letterSpacing: '0.1em', color: JAB.redDeep,
           }}>STREAK · 4 DAYS</div>
         </div>
       </Card>
@@ -120,27 +120,27 @@ function LiveScreen({ live = true }) {
           <StatBarLite label="Intensity" value={intensity} max={100} unit="" />
         </div>
       </Card>
-    </div>);
-
+    </div>
+  );
 }
 
 // Dark-variant of StatBar for use on night card
 function StatBarLite({ label, value, max, unit }) {
-  const pct = Math.max(0, Math.min(100, value / max * 100));
+  const pct = Math.max(0, Math.min(100, (value / max) * 100));
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       <div style={{ minWidth: 76, fontFamily: JAB.fontUI, fontSize: 10, color: 'rgba(255,255,255,0.55)',
-        letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</div>
+                    letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 600 }}>{label}</div>
       <div style={{ flex: 1, height: 8, background: 'rgba(255,255,255,0.08)', borderRadius: 999, overflow: 'hidden' }}>
         <div style={{ height: '100%', width: `${pct}%`, background: JAB.red, borderRadius: 999,
-          transition: 'width 240ms cubic-bezier(.22,1,.36,1)' }} />
+                      transition: 'width 240ms cubic-bezier(.22,1,.36,1)' }} />
       </div>
       <div style={{ fontFamily: JAB.fontDisplay, fontSize: 18, color: '#fff', minWidth: 50,
-        textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                    textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
         {value}{unit ? <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', marginLeft: 3 }}>{unit}</span> : null}
       </div>
-    </div>);
-
+    </div>
+  );
 }
 
 window.LiveScreen = LiveScreen;

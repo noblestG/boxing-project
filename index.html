@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JAB — Mobile UI Kit</title>
+  <link rel="stylesheet" href="../../colors_and_type.css">
+  <style>
+    html, body { margin: 0; padding: 0; background: #F2F2F4; min-height: 100vh; font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+    .stage {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 32px 16px; box-sizing: border-box;
+      background:
+        radial-gradient(60% 50% at 50% 0%, rgba(238,0,24,0.06) 0%, transparent 70%),
+        #F2F2F4;
+    }
+    .frame-wrap { position: relative; }
+    @keyframes jab-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(238,0,24,0.5); }
+      70%  { box-shadow: 0 0 0 14px rgba(238,0,24,0); }
+      100% { box-shadow: 0 0 0 0 rgba(238,0,24,0); }
+    }
+    /* COACH marker tracking — fakes vision-detection drift on the hologram GIF.
+       Each marker has its own loop tied to the body part it tracks.
+       Bracket corners orbit subtly to read as "locked-on" telemetry. */
+    @keyframes coach-track-guard {
+      0%   { transform: translate(-50%, -50%) translate( 0px,  0px); }
+      18%  { transform: translate(-50%, -50%) translate(-3px, -4px); }
+      34%  { transform: translate(-50%, -50%) translate( 2px, -2px); }
+      52%  { transform: translate(-50%, -50%) translate( 4px,  1px); }
+      70%  { transform: translate(-50%, -50%) translate(-1px,  3px); }
+      88%  { transform: translate(-50%, -50%) translate(-4px,  0px); }
+      100% { transform: translate(-50%, -50%) translate( 0px,  0px); }
+    }
+    @keyframes coach-track-hip {
+      0%   { transform: translate(-50%, -50%) translate( 0px,  0px); }
+      25%  { transform: translate(-50%, -50%) translate( 3px,  2px); }
+      50%  { transform: translate(-50%, -50%) translate(-2px, -2px); }
+      75%  { transform: translate(-50%, -50%) translate( 2px, -1px); }
+      100% { transform: translate(-50%, -50%) translate( 0px,  0px); }
+    }
+    @keyframes coach-track-stance {
+      0%   { transform: translate(-50%, -50%) translate( 0px,  0px); }
+      20%  { transform: translate(-50%, -50%) translate( 2px, -1px); }
+      45%  { transform: translate(-50%, -50%) translate(-3px,  0px); }
+      72%  { transform: translate(-50%, -50%) translate( 1px,  2px); }
+      100% { transform: translate(-50%, -50%) translate( 0px,  0px); }
+    }
+    @keyframes coach-bracket-rot {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    /* Active marker twinkle — fast glow + scale pulse */
+    @keyframes coach-twinkle {
+      0%, 100% { transform: scale(1);    filter: brightness(1); }
+      50%      { transform: scale(1.18); filter: brightness(1.6); }
+    }
+    /* Sparkle particles around the active marker — fade in/out, offset per particle */
+    @keyframes coach-sparkle {
+      0%, 100% { opacity: 0; transform: scale(0.4); }
+      50%      { opacity: 1; transform: scale(1); }
+    }
+    /* Hide scrollbars inside phone */
+    .ios-content::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body style="font-size: 17px">
+  <div class="stage">
+    <div id="root"></div>
+  </div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="image-slot.js"></script>
+
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="components.jsx"></script>
+  <script type="text/babel" src="LiveScreen.jsx"></script>
+  <script type="text/babel" src="CoachScreen.jsx"></script>
+  <script type="text/babel" src="ProgramsScreen.jsx"></script>
+  <script type="text/babel" src="App.jsx"></script>
+</body>
+</html>
